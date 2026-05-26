@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scam Awareness – Stellar Stays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0efe9;
+    --text: #1a1917;
+    --text2: #5a5955;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --green: #1D9E75;
+    --green-light: #e1f5ee;
+    --green-text: #085041;
+    --red: #A32D2D;
+    --red-light: #FCEBEB;
+    --blue: #378ADD;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  header .logo {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  header .logo span {
+    color: var(--text2);
+    font-weight: 400;
+    font-size: 14px;
+    margin-left: 8px;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+
+  .nav button {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: 0.5px solid var(--border2);
+    background: var(--surface);
+    color: var(--text2);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav button:hover { border-color: var(--green); color: var(--green); }
+  .nav button.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .section-sub {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 1.5rem;
+  }
+
+  /* TIP GRID */
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .tip-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    user-select: none;
+  }
+
+  .tip-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 2px 8px rgba(29,158,117,0.08);
+  }
+
+  .tip-card.active {
+    border: 1.5px solid var(--green);
+    background: #f7fdfb;
+  }
+
+  .tip-icon { font-size: 30px; margin-bottom: 10px; }
+  .tip-label { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .tip-short { font-size: 12px; color: var(--text2); line-height: 1.4; }
+
+  /* DETAIL BOX */
+  .detail-box {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: none;
+    border-left: 3px solid var(--green);
+  }
+
+  .detail-box.visible { display: block; }
+
+  .detail-box h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .detail-box p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .detail-box p:last-of-type { margin-bottom: 0; }
+
+  .example-label {
+    font-size: 11px;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 12px 0 6px;
+  }
+
+  .example-bubble {
+    background: var(--blue);
+    color: #fff;
+    border-radius: 16px 16px 16px 4px;
+    padding: 10px 14px;
+    font-size: 13px;
+    max-width: 300px;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+
+  .flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  .red-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--red-light);
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 20px;
+    padding: 4px 10px;
+  }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 14px;
+  }
+
+  .quiz-msg {
+    background: var(--blue);
+    color: #fff;
+    border-radius: 16px 16px 16px 4px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    max-width: 340px;
+  }
+
+  .quiz-q {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .quiz-options { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .quiz-opt {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    border: 0.5px solid var(--border2);
+    background: var(--surface2);
+    color: var(--text);
+    transition: all 0.15s;
+  }
+
+  .quiz-opt:hover:not(:disabled) { border-color: var(--green); }
+  .quiz-opt.correct { background: #EAF3DE; color: #3B6D11; border-color: #639922; }
+  .quiz-opt.wrong { background: var(--red-light); color: var(--red); border-color: #E24B4A; }
+  .quiz-opt:disabled { cursor: default; }
+
+  .quiz-feedback {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 10px;
+    min-height: 18px;
+    line-height: 1.5;
+  }
+
+  /* CHECKLIST */
+  .progress-label {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+
+  .progress-bar-wrap {
+    background: var(--surface2);
+    border-radius: 20px;
+    height: 8px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--green);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+  }
+
+  .checklist { display: flex; flex-direction: column; gap: 10px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.15s;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: var(--green); }
+  .check-item.checked { background: #f7fdfb; border-color: var(--green); }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 1.5px solid var(--border2);
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #fff;
+    transition: all 0.15s;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .check-text {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.55;
+    transition: all 0.15s;
+  }
+
+  .check-item.checked .check-text {
+    color: var(--text);
+    text-decoration: line-through;
+    opacity: 0.55;
+  }
+
+  /* COMPLETION */
+  .complete-msg {
+    display: none;
+    background: var(--green-light);
+    color: var(--green-text);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .complete-msg.visible { display: block; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    font-size: 12px;
+    color: var(--text2);
+    border-top: 0.5px solid var(--border);
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Stellar Stays <span>Scam Awareness — Module 2</span></div>
+</header>
+
+<div class="container">
+
+  <nav class="nav">
+    <button class="active" onclick="showSection('texts', this)">📩 Texts &amp; emails</button>
+    <button onclick="showSection('calls', this)">📞 Phone calls</button>
+    <button onclick="showSection('social', this)">📱 Social media</button>
+    <button onclick="showSection('quiz', this)">🤔 Can you spot it?</button>
+    <button onclick="showSection('checklist', this)">✅ My checklist</button>
+  </nav>
+
+  <!-- TEXTS & EMAILS -->
+  <div class="section visible" id="s-texts">
+    <p class="section-title">Spotting scam texts and emails</p>
+    <p class="section-sub">Tap a warning sign to learn more about it</p>
+    <div class="tip-grid">
+      <div class="tip-card" onclick="showTip('t1', this)">
+        <div class="tip-icon">🤷</div>
+        <div class="tip-label">Doesn't make sense</div>
+        <div class="tip-short">You don't know why you got it</div>
+      </div>
+      <div class="tip-card" onclick="showTip('t2', this)">
+        <div class="tip-icon">✍️</div>
+        <div class="tip-label">Bad spelling</div>
+        <div class="tip-short">Typos and strange grammar</div>
+      </div>
+      <div class="tip-card" onclick="showTip('t3', this)">
+        <div class="tip-icon">🏦</div>
+        <div class="tip-label">Odd number or bank claim</div>
+        <div class="tip-short">Strange number pretending to be your bank</div>
+      </div>
+      <div class="tip-card" onclick="showTip('t4', this)">
+        <div class="tip-icon">🔗</div>
+        <div class="tip-label">Suspicious link</div>
+        <div class="tip-short">A weird-looking website link</div>
+      </div>
+      <div class="tip-card" onclick="showTip('t5', this)">
+        <div class="tip-icon">🎁</div>
+        <div class="tip-label">You've "won" a prize</div>
+        <div class="tip-short">Prizes you never entered</div>
+      </div>
+      <div class="tip-card" onclick="showTip('t6', this)">
+        <div class="tip-icon">💸</div>
+        <div class="tip-label">Fake refund</div>
+        <div class="tip-short">Says you were overcharged</div>
+      </div>
+      <div class="tip-card" onclick="showTip('t7', this)">
+        <div class="tip-icon">🚨</div>
+        <div class="tip-label">URGENT!</div>
+        <div class="tip-short">Pressure to act right now</div>
+      </div>
+    </div>
+
+    <div class="detail-box" id="tip-t1">
+      <h3>It doesn't make sense to you</h3>
+      <p>If you have no idea why you received a message, that's a big clue. Real messages come for a reason — a bill you expected, a service you use. If it's random, delete it.</p>
+      <p class="example-label">Example scam message</p>
+      <div class="example-bubble">Hi Brenda, it is your aunty from Nigeria. Can you please send me money to feed the Giraffes 🦒</div>
+      <div class="flags">
+        <span class="red-flag">🚩 Random sender</span>
+        <span class="red-flag">🚩 Strange request</span>
+      </div>
+    </div>
+
+    <div class="detail-box" id="tip-t2">
+      <h3>Bad spelling and grammar</h3>
+      <p>Real businesses proofread their messages. Scammers often write quickly or use computers to write. Look for odd spelling, strange words, or sentences that don't quite make sense.</p>
+      <p class="example-label">Example scam message</p>
+      <div class="example-bubble">Linkt: Your E-Tag payment on 16/09/2023 failed. To aviod late penalty, https://bit.ly/44PtRzL</div>
+      <div class="flags">
+        <span class="red-flag">🚩 "aviod" not "avoid"</span>
+        <span class="red-flag">🚩 Weird link</span>
+      </div>
+    </div>
+
+    <div class="detail-box" id="tip-t3">
+      <h3>Strange number or claiming to be your bank</h3>
+      <p>Your bank will never ask for your password or card number by text. If you're unsure, hang up and call the number on the back of your card directly.</p>
+      <p class="example-label">Example scam message</p>
+      <div class="example-bubble">URGENT Renee your bank account has been hacked call ANZ immediately on 04123 456 765</div>
+      <div class="flags">
+        <span class="red-flag">🚩 Panic word URGENT</span>
+        <span class="red-flag">🚩 Unknown number</span>
+        <span class="red-flag">🚩 Real banks don't text like this</span>
+      </div>
+    </div>
+
+    <div class="detail-box" id="tip-t4">
+      <h3>Suspicious links</h3>
+      <p>Real websites look clean and simple. Scam links are usually very long, have random letters, or look almost — but not quite — like a real website. When in doubt, don't tap it.</p>
+      <p class="example-label">Example scam link</p>
+      <div class="example-bubble">www.stealyourmoney-awijfhiuawgfarj.com</div>
+      <div class="flags">
+        <span class="red-flag">🚩 Long random letters</span>
+        <span class="red-flag">🚩 Name sounds dodgy</span>
+      </div>
+    </div>
+
+    <div class="detail-box" id="tip-t5">
+      <h3>You've "won" a prize</h3>
+      <p>You can't win a competition you didn't enter. These messages try to get you excited so you click before thinking. Ask yourself: did I enter anything?</p>
+      <p class="example-label">Example scam message</p>
+      <div class="example-bubble">Congratulations Marcus, you have won a $500 VISA gift card. Go to www.btly.123.com to claim now! Have your details ready.</div>
+      <div class="flags">
+        <span class="red-flag">🚩 Prize you didn't enter</span>
+        <span class="red-flag">🚩 Asks for your details</span>
+        <span class="red-flag">🚩 Suspicious link</span>
+      </div>
+    </div>
+
+    <div class="detail-box" id="tip-t6">
+      <h3>Fake refund</h3>
+      <p>A scammer says you were accidentally charged and offers a refund. But the "refund process" actually sends them your money. If you think you were genuinely overcharged, call the company directly using a number you find yourself.</p>
+      <div class="flags">
+        <span class="red-flag">🚩 You don't remember the charge</span>
+        <span class="red-flag">🚩 Asks you to send a code</span>
+        <span class="red-flag">🚩 Too good to be true</span>
+      </div>
+    </div>
+
+    <div class="detail-box" id="tip-t7">
+      <h3>Urgent! Act now!</h3>
+      <p>Scammers rush you on purpose. If you feel panicked — slow down. Real emergencies won't be fixed by clicking a link. Take a breath, call someone you trust, and check before you act.</p>
+      <div class="flags">
+        <span class="red-flag">🚩 "Your account will be closed"</span>
+        <span class="red-flag">🚩 "Pay now or get a fine"</span>
+        <span class="red-flag">🚩 "Family member in crisis"</span>
+        <span class="red-flag">🚩 "Government warning"</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALLS -->
+  <div class="section" id="s-calls">
+    <p class="section-title">Spotting scam phone calls</p>
+    <p class="section-sub">Tap each warning sign to find out what to do</p>
+    <div class="tip-grid">
+      <div class="tip-card" onclick="showTip('c1', this)">
+        <div class="tip-icon">📵</div>
+        <div class="tip-label">Number you don't know</div>
+        <div class="tip-short">No contact saved for this number</div>
+      </div>
+      <div class="tip-card" onclick="showTip('c2', this)">
+        <div class="tip-icon">🌍</div>
+        <div class="tip-label">Overseas number</div>
+        <div class="tip-short">Starts with +250, +62, +1 etc</div>
+      </div>
+      <div class="tip-card" onclick="showTip('c3', this)">
+        <div class="tip-icon">🤖</div>
+        <div class="tip-label">Robot voice</div>
+        <div class="tip-short">Recorded message, not a real person</div>
+      </div>
+      <div class="tip-card" onclick="showTip('c4', this)">
+        <div class="tip-icon">😰</div>
+        <div class="tip-label">They scare you</div>
+        <div class="tip-short">Threats or scary warnings</div>
+      </div>
+      <div class="tip-card" onclick="showTip('c5', this)">
+        <div class="tip-icon">💻</div>
+        <div class="tip-label">Asks for computer access</div>
+        <div class="tip-short">Wants to "fix" your computer</div>
+      </div>
+      <div class="tip-card" onclick="showTip('c6', this)">
+        <div class="tip-icon">📞</div>
+        <div class="tip-label">One-ring hang-up</div>
+        <div class="tip-short">Calls once then stops</div>
+      </div>
+    </div>
+
+    <div class="detail-box" id="tip-c1">
+      <h3>Number you don't recognise</h3>
+      <p>Let it ring. If it's important, they'll leave a voicemail. You can then search the number online to check if it's a known scam. No voicemail + unknown number = likely a scam. Block it.</p>
+    </div>
+    <div class="detail-box" id="tip-c2">
+      <h3>Overseas number</h3>
+      <p>If you're not expecting a call from overseas, don't answer. Numbers starting with +250 (Rwanda), +62 (Indonesia), +1 (USA/Canada) and others are commonly used by scammers targeting Australians.</p>
+    </div>
+    <div class="detail-box" id="tip-c3">
+      <h3>Robot voice / robocall</h3>
+      <p>A recording saying your internet will be cut off, or that you owe a fine. Hang up immediately. You can't negotiate with a recording — it's designed to trick you into pressing a button or calling back.</p>
+    </div>
+    <div class="detail-box" id="tip-c4">
+      <h3>They try to scare you</h3>
+      <p>If a call makes you feel afraid — that's the point. Scammers use fear to make you act fast and stop thinking clearly. Real government agencies and banks do not call threatening you out of the blue. Hang up.</p>
+    </div>
+    <div class="detail-box" id="tip-c5">
+      <h3>Asking to access your computer</h3>
+      <p>No real company will cold-call you and ask to connect to your computer. If you let them in, they can steal your passwords, banking info, and files. Say no and hang up.</p>
+    </div>
+    <div class="detail-box" id="tip-c6">
+      <h3>One ring and hang up</h3>
+      <p>They want you to call back. If you do, you may be charged a very high rate per minute. Do not call back unknown numbers — especially if they look international.</p>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA -->
+  <div class="section" id="s-social">
+    <p class="section-title">Social media and website scams</p>
+    <p class="section-sub">Tap each warning sign to learn more</p>
+    <div class="tip-grid">
+      <div class="tip-card" onclick="showTip('s1', this)">
+        <div class="tip-icon">🆕</div>
+        <div class="tip-label">Brand new profile</div>
+        <div class="tip-short">Few posts, few friends</div>
+      </div>
+      <div class="tip-card" onclick="showTip('s2', this)">
+        <div class="tip-icon">👯</div>
+        <div class="tip-label">Friend already added?</div>
+        <div class="tip-short">A second version of someone you know</div>
+      </div>
+      <div class="tip-card" onclick="showTip('s3', this)">
+        <div class="tip-icon">🔗</div>
+        <div class="tip-label">Random link in DM</div>
+        <div class="tip-short">Unsolicited message with a link</div>
+      </div>
+      <div class="tip-card" onclick="showTip('s4', this)">
+        <div class="tip-icon">💰</div>
+        <div class="tip-label">Asks for money</div>
+        <div class="tip-short">Gift cards, transfers, crypto</div>
+      </div>
+      <div class="tip-card" onclick="showTip('s5', this)">
+        <div class="tip-icon">📱</div>
+        <div class="tip-label">"Text me instead"</div>
+        <div class="tip-short">Wants to move off social media</div>
+      </div>
+      <div class="tip-card" onclick="showTip('s6', this)">
+        <div class="tip-icon">🌐</div>
+        <div class="tip-label">Dodgy website</div>
+        <div class="tip-short">Weird URL, too-good prices</div>
+      </div>
+    </div>
+
+    <div class="detail-box" id="tip-s1">
+      <h3>Brand new profile</h3>
+      <p>A real person has years of posts, photos, and friends. A scammer creates a fresh profile to look real. Check how long the profile has existed and how many friends or posts it has.</p>
+    </div>
+    <div class="detail-box" id="tip-s2">
+      <h3>A second "friend" profile</h3>
+      <p>If you get a friend request from someone you're already friends with — don't accept. Their real account may have been hacked, or someone copied their photos to make a fake profile. Message your actual friend to check.</p>
+    </div>
+    <div class="detail-box" id="tip-s3">
+      <h3>Random link in a DM</h3>
+      <p>Never click links from people you don't know well — even if the message looks friendly. A link can take you to a fake website that steals your information or puts a virus on your phone.</p>
+    </div>
+    <div class="detail-box" id="tip-s4">
+      <h3>They ask you to send money</h3>
+      <p>Scammers on social media often ask for gift cards, PayID, bank transfers or cryptocurrency. A real friend who needs help won't ask you to buy gift cards. Always call the person directly before sending anything.</p>
+    </div>
+    <div class="detail-box" id="tip-s5">
+      <h3>"Let's talk somewhere else"</h3>
+      <p>Scammers want to move off social media because platforms can detect and remove them. If someone you just met online pushes to text or use WhatsApp quickly, that's a warning sign.</p>
+    </div>
+    <div class="detail-box" id="tip-s6">
+      <h3>Spotting a fake website</h3>
+      <p>Real websites are short and clear (e.g. lornajane.com.au). Scam sites often have long, weird addresses. Also check: reviews, whether they have an ABN, and if the site was only created recently.</p>
+      <div class="flags">
+        <span class="red-flag">🚩 Price seems way too cheap</span>
+        <span class="red-flag">🚩 No ABN listed</span>
+        <span class="red-flag">🚩 Bad or no reviews</span>
+        <span class="red-flag">🚩 Unusual payment methods</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section" id="s-quiz">
+    <p class="section-title">Can you spot the scam?</p>
+    <p class="section-sub">Read each message and decide — is it a scam or real?</p>
+
+    <div class="quiz-card">
+      <div class="quiz-msg">URGENT: Your credit approval of $4,352.87 is on hold. Complete required information now; https://myeftrepaymentclaim.info/</div>
+      <p class="quiz-q">Is this a scam?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, true, 'q1')">🚨 Yes, scam!</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q1')">✅ Looks real</button>
+      </div>
+      <p class="quiz-feedback" id="q1-fb"></p>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-msg">Hi, this is Medicare. Your safety net threshold has been reached. You can check your benefit statement by logging into myGov at my.gov.au</div>
+      <p class="quiz-q">Is this a scam?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q2')">🚨 Yes, scam!</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q2')">✅ Looks real</button>
+      </div>
+      <p class="quiz-feedback" id="q2-fb"></p>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-msg">Congratulations! You have been selected to receive a $1,000 Coles gift card. Tap here to claim before midnight: www.free-rewards-au-giftcard.com</div>
+      <p class="quiz-q">Is this a scam?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, true, 'q3')">🚨 Yes, scam!</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q3')">✅ Looks real</button>
+      </div>
+      <p class="quiz-feedback" id="q3-fb"></p>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-msg">Hi it iz Mom. I got a new number. I am in truble plz snd $200 gift card halp.</div>
+      <p class="quiz-q">Is this a scam?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, true, 'q4')">🚨 Yes, scam!</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q4')">✅ Looks real</button>
+      </div>
+      <p class="quiz-feedback" id="q4-fb"></p>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="section" id="s-checklist">
+    <p class="section-title">My personal safety checklist</p>
+    <p class="section-sub">Before responding to any message, call, or link — work through these. Tap each one when you've thought about it.</p>
+    <p class="progress-label" id="prog-label">0 of 8 checked</p>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="prog-bar" style="width:0%"></div>
+    </div>
+    <div class="checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <p class="check-text">Do I know who sent this message or who is calling?</p>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <p class="check-text">Does the spelling and grammar look correct?</p>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <p class="check-text">Is it asking me to act urgently or making me feel scared?</p>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <p class="check-text">Is there a link in the message? Does the link look real?</p>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <p class="check-text">Is it offering something too good to be true (prize, refund, money)?</p>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <p class="check-text">Is it asking me to send money, gift cards, or personal details?</p>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <p class="check-text">Have I talked to someone I trust before doing anything?</p>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <p class="check-text">If I'm still unsure — I will wait and NOT respond yet.</p>
+      </div>
+    </div>
+    <div class="complete-msg" id="complete-msg">
+      🎉 Great work! You've gone through the whole checklist. When in doubt, always ask someone you trust.
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Stellar Stays — Scam Awareness Module 2 &nbsp;·&nbsp; For internal training use only
+</footer>
+
+<script>
+  const quizAnswers = {
+    q1: { correct: true,  msg: '✅ Correct! "URGENT", a large random dollar amount, and a suspicious link are all major red flags.' },
+    q2: { correct: true,  msg: '✅ Correct! This one looks real — it points to the official my.gov.au site and doesn\'t ask for personal info directly.' },
+    q3: { correct: true,  msg: '✅ Correct! You can\'t win something you didn\'t enter. The deadline pressure and weird link are giveaways.' },
+    q4: { correct: true,  msg: '✅ Correct! Bad spelling, a new number, and asking for gift cards — this is a classic family emergency scam.' }
+  };
+
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('s-' + id).classList.add('visible');
+    btn.classList.add('active');
+    document.querySelectorAll('.detail-box').forEach(d => d.classList.remove('visible'));
+    document.querySelectorAll('.tip-card').forEach(c => c.classList.remove('active'));
+  }
+
+  function showTip(id, card) {
+    const section = card.closest('.section');
+    section.querySelectorAll('.tip-card').forEach(c => c.classList.remove('active'));
+    section.querySelectorAll('.detail-box').forEach(d => d.classList.remove('visible'));
+    card.classList.add('active');
+    const box = document.getElementById('tip-' + id);
+    if (box) {
+      box.classList.add('visible');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function answer(btn, isCorrect, qid) {
+    const card = btn.closest('.quiz-card');
+    card.querySelectorAll('.quiz-opt').forEach(b => { b.disabled = true; });
+    const a = quizAnswers[qid];
+    if (isCorrect) {
+      btn.classList.add('correct');
+      document.getElementById(qid + '-fb').textContent = a.msg;
+    } else {
+      btn.classList.add('wrong');
+      document.getElementById(qid + '-fb').textContent = 'Not quite — ' + a.msg;
+    }
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('checked');
+    item.querySelector('.check-box').textContent = item.classList.contains('checked') ? '✓' : '';
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = document.querySelectorAll('.check-item').length;
+    const checked = document.querySelectorAll('.check-item.checked').length;
+    document.getElementById('prog-label').textContent = checked + ' of ' + total + ' checked';
+    document.getElementById('prog-bar').style.width = Math.round(checked / total * 100) + '%';
+    document.getElementById('complete-msg').classList.toggle('visible', checked === total);
+  }
+</script>
+
+</body>
+</html>
